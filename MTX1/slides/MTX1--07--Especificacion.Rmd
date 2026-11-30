@@ -206,7 +206,7 @@ knitr::kable(tabla, format = "html", row.names = FALSE,
 
 \bigskip
 
-Nota que el coeficiente asociado a la escolaridad del marido disminuye al incorporar la escolaridad de la esposa. La correlación entre ambas variables es $`r fmt(cor(eduinc$he, eduinc$we), 2)`$. _¿Cuál es tu intución detrás de este resultado?
+Nota que el coeficiente asociado a la escolaridad del marido disminuye al incorporar la escolaridad de la esposa. La correlación entre ambas variables es $`r fmt(cor(eduinc$he, eduinc$we), 2)`$. _¿Cuál es tu intución detrás de este resultado?_
 
 
 ### ¿Qué ocurre cuando tenemos más regresores?
@@ -312,16 +312,32 @@ Entonces, _incluir una variable irrelevante no produce sesgo, pero puede reducir
 
 ### ¿Qué estimador preferimos?
 
-Hemos visto que excluir un regresor puede reducir la varianza del estimador, pero también puede introducir sesgo. El **error cuadrático medio** (ECM) permite considerar ambas propiedades:
+Hemos visto que:
+
+- Incluir una variable irrelevante puede aumentar la varianza
+  de los estimadores.
+- Omitir una variable relevante puede reducir su varianza,
+  pero también introducir sesgo.
+
+El **error cuadrático medio** (ECM) permite evaluar
+simultáneamente el sesgo y la varianza de un estimador:
 
 $$
 \begin{aligned}
-ECM(b_j)&=E[(b_j-\beta_j)^2]\\
-&=\operatorname{Var}(b_j)+[E(b_j)-\beta_j]^2.
+ECM(b_j)
+&=\mathbb{E}\left[(b_j-\beta_j)^2\right]\\
+&=\operatorname{Var}(b_j)
++\left[\mathbb{E}(b_j)-\beta_j\right]^2.
 \end{aligned}
 $$
 
+> ¿Puede un estimador sesgado ser preferible a uno insesgado?
+### ¿Qué estimador preferimos?
+
+
 ### El error cuadrático medio
+
+<span class="emphasis-blue">Ejercicio*</span>
 
 Considera el estimador de $\beta_2$ de MCO para el modelo:
 
@@ -340,7 +356,10 @@ knitr::kable(tabla, format = "html", row.names = FALSE, escape = FALSE,
              table.attr = 'class="clean-table"', align = c("l", "c", "c"))
 ```
 
-> ¿En qué condiciones preferiríamos el estimador del modelo reducido?
+1. Obtén el ECM de ambos estimadores.
+2. Determina en qué condiciones preferiríamos el estimador
+   del modelo reducido.
+3. Interpreta el resultado. ¿Qué sucede si $\beta_3=0$?
 
 ### Sesgo y varianza
 
@@ -460,7 +479,7 @@ knitr::kable(tabla, format = "html", row.names = FALSE,
 ```
 
 
-Nota que, al incorporar nuestra proxy, disminuye el coeficiente asociado a la escolaridad. Entonces, _¿podemos afirmar que la nueva estimación está más cerca del verdadero parámetro poblacional?_
+Nota que, al incorporar nuestra proxy, disminuye el coeficiente asociado a la escolaridad. Entonces, _¿Podemos afirmar que, al incorporar la proxy, hemos reducido el sesgo del estimador de escolaridad?_
 
 
 ## ¿Cómo elegimos entre distintas especificaciones?

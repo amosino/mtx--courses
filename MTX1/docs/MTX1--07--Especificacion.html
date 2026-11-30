@@ -3580,7 +3580,7 @@ Escolaridad de la esposa
 
 
 
-<p>Nota que el coeficiente asociado a la escolaridad del marido disminuye al incorporar la escolaridad de la esposa. La correlación entre ambas variables es \(0.59\). _¿Cuál es tu intución detrás de este resultado?</p>
+<p>Nota que el coeficiente asociado a la escolaridad del marido disminuye al incorporar la escolaridad de la esposa. La correlación entre ambas variables es \(0.59\). <em>¿Cuál es tu intución detrás de este resultado?</em></p>
 
 </article></slide><slide class=""><hgroup><h2>¿Qué ocurre cuando tenemos más regresores?</h2></hgroup><article  id="qué-ocurre-cuando-tenemos-más-regresores" class="smaller ">
 
@@ -3682,16 +3682,31 @@ E(b_2)=\beta_2,\qquad E(b_3)&amp;=\beta_3 \\
 
 </article></slide><slide class=""><hgroup><h2>¿Qué estimador preferimos?</h2></hgroup><article  id="qué-estimador-preferimos" class="smaller ">
 
-<p>Hemos visto que excluir un regresor puede reducir la varianza del estimador, pero también puede introducir sesgo. El <strong>error cuadrático medio</strong> (ECM) permite considerar ambas propiedades:</p>
+<p>Hemos visto que:</p>
+
+<ul>
+<li>Incluir una variable irrelevante puede aumentar la varianza de los estimadores.</li>
+<li>Omitir una variable relevante puede reducir su varianza, pero también introducir sesgo.</li>
+</ul>
+
+<p>El <strong>error cuadrático medio</strong> (ECM) permite evaluar simultáneamente el sesgo y la varianza de un estimador:</p>
 
 <p>\[
 \begin{aligned}
-ECM(b_j)&amp;=E[(b_j-\beta_j)^2]\\
-&amp;=\operatorname{Var}(b_j)+[E(b_j)-\beta_j]^2.
+ECM(b_j)
+&amp;=\mathbb{E}\left[(b_j-\beta_j)^2\right]\\
+&amp;=\operatorname{Var}(b_j)
++\left[\mathbb{E}(b_j)-\beta_j\right]^2.
 \end{aligned}
 \]</p>
 
+<blockquote>
+<p>¿Puede un estimador sesgado ser preferible a uno insesgado? ### ¿Qué estimador preferimos?</p>
+</blockquote>
+
 </article></slide><slide class=""><hgroup><h2>El error cuadrático medio</h2></hgroup><article  id="el-error-cuadrático-medio" class="smaller ">
+
+<p><span class="emphasis-blue">Ejercicio*</span></p>
 
 <p>Considera el estimador de \(\beta_2\) de MCO para el modelo:</p>
 
@@ -3775,9 +3790,11 @@ Varianza
 
 </table>
 
-<blockquote>
-<p>¿En qué condiciones preferiríamos el estimador del modelo reducido?</p>
-</blockquote>
+<ol>
+<li>Obtén el ECM de ambos estimadores.</li>
+<li>Determina en qué condiciones preferiríamos el estimador del modelo reducido.</li>
+<li>Interpreta el resultado. ¿Qué sucede si \(\beta_3=0\)?</li>
+</ol>
 
 </article></slide><slide class=""><hgroup><h2>Sesgo y varianza</h2></hgroup><article  id="sesgo-y-varianza" class="smaller ">
 
@@ -4035,7 +4052,7 @@ Prueba de habilidades
 
 </table>
 
-<p>Nota que, al incorporar nuestra proxy, disminuye el coeficiente asociado a la escolaridad. Entonces, <em>¿podemos afirmar que la nueva estimación está más cerca del verdadero parámetro poblacional?</em></p>
+<p>Nota que, al incorporar nuestra proxy, disminuye el coeficiente asociado a la escolaridad. Entonces, <em>¿Podemos afirmar que, al incorporar la proxy, hemos reducido el sesgo del estimador de escolaridad?</em></p>
 
 </article></slide><slide class="segue dark nobackground level2"><hgroup class = 'auto-fadein'><h2>¿Cómo elegimos entre distintas especificaciones?</h2></hgroup><article  id="cómo-elegimos-entre-distintas-especificaciones" class="smaller ">
 
