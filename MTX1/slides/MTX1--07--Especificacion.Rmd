@@ -2,10 +2,10 @@
 title: "Econometría"
 subtitle: "Problemas de especificación"
 author: "Alejandro Mosiño - _Universidad de Guanajuato_"
-date: "v.2026.11.25"
+date: "v.2026.12.01"
 
 params:
-  material_completo: false
+  material_completo: true
 
 knit: (function(inputFile, encoding) {
   rmarkdown::render(inputFile, encoding = encoding, output_dir = "../docs") })
@@ -484,30 +484,16 @@ Nota que, al incorporar nuestra proxy, disminuye el coeficiente asociado a la es
 
 ## ¿Cómo elegimos entre distintas especificaciones?
 
-```{r corte-temporal, echo=FALSE, results='asis'}
-# Ocultación temporal: cambiar material_completo a true en el YAML y recompilar
-# para reactivar TODO el contenido posterior y retirar la diapositiva de aviso.
-if (!isTRUE(params$material_completo)) {
-  cat("\n\n### Material en preparación\n\n",
-      "Las siguientes secciones de este capítulo aún están en revisión ",
-      "y se incorporarán próximamente.\n\n", sep = "")
-  knitr::knit_exit(append = "")
-}
-```
 
 ### La elección del modelo
 
-Hemos visto que tanto incluir como excluir variables puede tener consecuencias sobre nuestras estimaciones.
-
-Para elegir entre diferentes especificaciones podemos recurrir a:
+Hemos visto que tanto incluir como excluir variables puede tener consecuencias sobre nuestras estimaciones. Para elegir entre diferentes especificaciones podemos recurrir a:
 
 - La teoría económica: ¿qué variables y relaciones son pertinentes para nuestra pregunta?
 - Las pruebas de hipótesis: ¿podemos justificar estadísticamente las restricciones que imponemos?
 - La bondad del ajuste: ¿qué tan bien representa el modelo los datos observados?
 
-Recordemos que el $R^2$ nunca disminuye al añadir regresores a un modelo MCO estimado sobre la misma muestra, aun cuando estos sean irrelevantes.
-
-Por ello, hemos utilizado el $R^2$ ajustado:
+Recordemos que la $R^2$ nunca disminuye al añadir regresores a un modelo MCO estimado sobre la misma muestra, aun cuando estos sean irrelevantes. Entonces, utilizamos la $R^2$ ajustada:
 
 $$
 \overline R^2=1-\frac{RSS/(n-k)}{TSS/(n-1)}.
@@ -515,11 +501,9 @@ $$
 
 _Buscamos representar adecuadamente una relación económica sin introducir complejidad innecesaria._
 
-### Criterios de información
+### Criterios de información (1/2)
 
-Otra manera de comparar modelos consiste en evaluar su ajuste e introducir una penalización por el número de parámetros estimados.
-
-Dos criterios ampliamente utilizados son:
+Otra manera de comparar modelos consiste en evaluar su ajuste e introducir una penalización por el número de parámetros estimados. Dos criterios ampliamente utilizados son:
 
 - El **criterio de información de Akaike** (AIC).
 - El **criterio de información bayesiano** (BIC).
@@ -535,15 +519,17 @@ $$
 
 donde $\widehat L$ es la verosimilitud maximizada, $k$ es el número de coeficientes de regresión (incluyendo la constante) y $k+1$ incluye también $\sigma^2$.
 
+### Criterios de información (2/2)
+
+Cuando usamos los criterios de información:
+
 - Preferimos modelos con valores menores de AIC y BIC.
 - Para $n\geq 8$, el BIC penaliza más la incorporación de parámetros que el AIC.
 
-Estos criterios deben compararse utilizando la misma variable dependiente, las mismas observaciones y verosimilitudes comparables.
+_Nota._ Estos criterios, al igual que la $R^2$ ajustada, deben compararse utilizando _la misma variable dependiente, las mismas observaciones y verosimilitudes comparables_.
 
-<!-- Profesor: -2 ln(Lhat)=n[1+ln(2*pi)+ln(RSS/n)].
-     Las versiones normalizadas de 2023 dan el mismo orden sobre la misma muestra. -->
 
-### ¿Qué modelo elegimos?
+### ¿Qué modelo elegimos? (1/2)
 
 Regresemos al ejemplo del ingreso familiar. Además de la escolaridad del marido ($he$) y de la esposa ($we$), consideremos el número de hijos menores de seis años ($kl6$) y dos variables construidas artificialmente ($xtra\_x5$, $xtra\_x6$).
 
@@ -566,7 +552,7 @@ Nota que el modelo que mejor ajusta los datos no es necesariamente el que prefie
 - ¿Qué modelo elegirías utilizando estos criterios?
 - ¿Es suficiente esta información para justificar nuestra elección?
 
-### ¿Qué sucede si añadimos regresores innecesarios?
+### ¿Qué modelo elegimos? (2/2)
 
 <span class="emphasis-blue">Ejercicio</span>
 
@@ -580,24 +566,19 @@ M_4:\quad \ln(faminc_i)&=\beta_1+\beta_2he_i+\beta_3we_i+\beta_4kl6_i\\
 \end{aligned}
 $$
 
-Las variables $xtra\_x5$ y $xtra\_x6$ fueron construidas artificialmente.
-
-1. Compara las estimaciones y los errores estándar de los coeficientes de $he$ y $we$.
-2. Realiza una prueba de exclusión conjunta de las dos variables artificiales.
-3. Estima nuevamente $M_4$, pero excluyendo $we$. ¿Qué sucede con la significancia estadística de las variables artificiales?
+- Compara las estimaciones y los errores estándar de los coeficientes de $he$ y $we$.
+- Realiza una prueba de exclusión conjunta de las dos variables artificiales.
+- Estima nuevamente $M_4$, pero excluyendo $we$. ¿Qué sucede con la significancia estadística de las variables artificiales? 
 
 ¿Podemos determinar qué variables son relevantes utilizando únicamente pruebas de significancia estadística?
 
-<!-- Profesor: no conocemos el mecanismo exacto de generación de xtra_x5 y
-     xtra_x6; la ausencia de significancia no demuestra irrelevancia poblacional. -->
-
-## ¿Podemos detectar problemas de especificación?
+## Detección de problemas de especificación
 
 ### ¿Qué nos dicen los residuos?
 
-Recordemos que los residuos representan la parte de la variable dependiente que nuestro modelo no consigue explicar. Consideremos dos especificaciones estimadas utilizando los mismos datos simulados.
+Consideremos los residuos de dos modelos estimados utilizando los mismos datos simulados.
 
-```{r residuos-especificacion, fig.width=9, fig.height=3.5, out.width="92%"}
+```{r residuos-especificacion, fig.width=9, fig.height=3.5, out.width="70%"}
 set.seed(123)
 datos_sim <- data.frame(x = seq(-2, 2, length.out = 150))
 datos_sim$y <- with(datos_sim, 2 + x + x^2 + rnorm(nrow(datos_sim), sd = 0.4))
@@ -620,53 +601,63 @@ ggplot(datos_res, aes(x, e)) +
 
 ¿Qué información permanece en los residuos del primer modelo?
 
-<!-- Profesor: diseño fijo; en ambos casos sum(x_i e_i)=0 por construcción. -->
-
 ### ¿Podemos aprovechar los valores ajustados?
 
 Recordemos que los residuos de MCO son ortogonales a los regresores y, por tanto, a los valores ajustados:
 
 $$
 \mathbf{x}^\top\mathbf{e}=\mathbf{0}
-\qquad\Longrightarrow\qquad\widehat{\mathbf{y}}^\top\mathbf{e}=0.
+\quad\Longrightarrow\quad
+\widehat{\mathbf{y}}^\top\mathbf{e}=0.
 $$
 
-Añadir $\widehat y_i$ no aporta información nueva: es una combinación lineal de los regresores originales. Sin embargo, los residuos no tienen por qué ser ortogonales a sus potencias. Consideremos, por ejemplo:
+Entonces, añadir $\widehat y_i$ como regresor no aporta información nueva: es una combinación lineal de los regresores originales. Sin embargo, nada garantiza que:
+
+$$
+\sum_{i=1}^n\widehat y_i^2e_i=0
+\qquad\text{o que}\qquad
+\sum_{i=1}^n\widehat y_i^3e_i=0.
+$$
+
+¿Por qué podría interesarnos utilizar estas potencias?
+
+### ¿Qué aportan las potencias de los valores ajustados?
+
+Consideremos, por ejemplo:
 
 $$
 \widehat y_i=b_1+b_2x_{2i}+b_3x_{3i}.
 $$
 
-Nota que:
+Al elevar al cuadrado:
 
 $$
 \begin{aligned}
-\widehat y_i^2={}&b_1^2+2b_1b_2x_{2i}+2b_1b_3x_{3i}\\
-&+b_2^2x_{2i}^2+b_3^2x_{3i}^2+2b_2b_3x_{2i}x_{3i}.
+\widehat y_i^2=b_1^2+2b_1b_2x_{2i}+2b_1b_3x_{3i}+b_2^2x_{2i}^2+b_3^2x_{3i}^2
++2b_2b_3x_{2i}x_{3i}
 \end{aligned}
 $$
 
-¿Qué términos no estaban presentes en nuestra especificación original?
+¿Qué sucedería si eleváramos los valores ajustados al cubo?
 
-_Las potencias de los valores ajustados permiten explorar combinaciones de relaciones no lineales que nuestro modelo podría no estar representando._
+_Las potencias permiten explorar distintas no linealidades utilizando pocos regresores adicionales._
 
-<!-- Profesor: yhat es combinación lineal de x, no añade rango. Las potencias
-     añaden combinaciones particulares de polinomios e interacciones, no
-     coeficientes libres para cada término; pueden no aportar rango adicional. -->
+<!-- Profesor: se exploran combinaciones particulares de términos
+     no lineales, no todas las posibles combinaciones. -->
 
 ### La prueba RESET
 
-Podemos aprovechar las potencias de los valores ajustados para investigar si nuestro modelo ha dejado sin representar alguna relación sistemática.
+La idea detrás de la **prueba RESET de Ramsey**
+(_Regression Specification Error Test_) consiste en incorporar
+potencias de los valores ajustados.
 
-Esta es la idea detrás de la **prueba RESET de Ramsey** (_Regression Specification Error Test_).
-
-Consideremos el modelo:
+Consideremos el modelo original:
 
 $$
 y_i=\beta_1+\beta_2x_{2i}+\cdots+\beta_kx_{ki}+u_i.
 $$
 
-Después de estimarlo por MCO, obtenemos los valores ajustados $\widehat y_i$ y estimamos la siguiente regresión auxiliar:
+Obtenemos $\widehat y_i$ mediante MCO y estimamos la regresión auxiliar:
 
 $$
 \begin{aligned}
@@ -675,82 +666,82 @@ y_i={}&\alpha_1+\alpha_2x_{2i}+\cdots+\alpha_kx_{ki}\\
 \end{aligned}
 $$
 
-¿Contribuyen los términos adicionales a explicar la variación de $y$ que nuestra especificación original no consigue representar?
+¿Contribuyen los términos adicionales a explicar $y$?
 
 ### Una aplicación de la prueba $F$
 
-Para determinar si los términos adicionales contribuyen a explicar $y$, evaluamos (si ambos aportan rango):
+Suponiendo que ambos términos añaden regresores linealmente
+independientes respecto del modelo original, evaluamos:
 
 $$
-H_0:\gamma_1=\gamma_2=0,
+\begin{aligned}
+H_0&:\gamma_1=\gamma_2=0,\\
+H_1&:\text{al menos uno es diferente de cero}.
+\end{aligned}
 $$
 
-frente a la hipótesis alternativa de que al menos uno de estos parámetros es diferente de cero.
-
-Recuerda que podemos utilizar la prueba $F$:
+Utilizamos la prueba $F$:
 
 $$
-F=\frac{(RSS_R-RSS_U)/m}{RSS_U/(n-k-m)},
+F=\frac{(RSS_R-RSS_U)/2}{RSS_U/(n-k-2)},
 $$
 
-donde $RSS_R$ corresponde al modelo original, $RSS_U$ a la regresión auxiliar, $k$ es el número de parámetros del modelo original y $m$ el incremento de rango al añadir los regresores.
+donde $RSS_R$ y $RSS_U$ corresponden al modelo original
+y a la regresión auxiliar, respectivamente.
 
-Si el modelo original satisface los supuestos clásicos con errores normales, y el incremento de rango es $m>0$ con $n>k+m$:
 
-$$
-F\sim F(m,n-k-m).
-$$
 
-<!-- Profesor: aunque x es fija, yhat es aleatoria. Bajo el modelo clásico
-     normal, yhat y e son independientes; condicional en yhat, los proyectores
-     de los términos añadidos residualizados respecto de x son fijos.
-     Si los términos son dependientes, se contrasta el incremento efectivo de rango. -->
+<!-- Profesor: k incluye la constante y n > k + 2.
+     Si añadimos m términos que incrementan el rango en m,
+     los grados de libertad son (m,n-k-m).
+     Aunque x es fija, yhat es aleatoria. Bajo el modelo clásico
+     normal, los valores ajustados y los residuos son independientes,
+     lo que permite justificar la distribución F condicional
+     en los valores ajustados. -->
+
 
 ### ¿Qué nos dice RESET?
 
-Recuerda que la hipótesis que estamos evaluando, cuando los dos términos aportan rango, es:
+Entonces, si rechazamos $H_0$:
 
-$$
-H_0:\gamma_1=\gamma_2=0.
-$$
-
-Si rechazamos $H_0$ (bajo los supuestos de la prueba):
-
-- Los términos adicionales aportan información estadísticamente significativa.
 - Tenemos evidencia de que nuestra especificación podría ser inadecuada.
 - No sabemos necesariamente qué debemos modificar.
 
 Si no rechazamos $H_0$:
 
-- No encontramos evidencia suficiente de los problemas que la prueba permite detectar.
+- No encontramos evidencia suficiente de los problemas que RESET
+  permite detectar.
 - No podemos descartar otros problemas de especificación.
 
-Por ejemplo, una variable omitida puede sesgar nuestros estimadores sin generar una relación no lineal.
+Por ejemplo, una variable omitida puede producir sesgo sin generar una relación no lineal.
 
-_No rechazar RESET no equivale a validar nuestro modelo._
+_No rechazar $H_0$ no equivale a validar nuestro modelo._
 
-<!-- Profesor: RESET no prueba exogeneidad ni valida una proxy; tampoco es
-     una prueba de heteroscedasticidad o autocorrelación. Con estas últimas,
-     la distribución F convencional puede dejar de ser válida. Ejemplo oral:
-     x3 = delta1 + delta2*x2 + w; el sesgo lineal beta3*delta2 puede existir
-     aunque w no tenga proyección sobre las potencias residualizadas. -->
+### RESET y la ecuación salarial
 
-### ¿Está correctamente especificada nuestra ecuación salarial?
+Regresemos a las dos ecuaciones salariales que estimamos al estudiar
+las variables proxy.
 
-Regresemos a las dos ecuaciones salariales que estimamos al estudiar las variables proxy. Apliquemos RESET a ambas especificaciones.
+```{r ejemplo-reset, echo=FALSE}
+tabla <- data.frame(
+  Resultado = c("Coeficiente de escolaridad", "F de RESET", "Valor p"),
+  Sin = c(fmt(coef(m_sal1)["educ"]),
+          fmt(reset1$F), fmt(reset1$p)),
+  Con = c(fmt(coef(m_sal2)["educ"]),
+          fmt(reset2$F), fmt(reset2$p))
+)
 
-```{r ejemplo-reset}
-tabla <- data.frame(Resultado = c("Coeficiente de escolaridad", "F de RESET", "Valor p"),
-                    Sin = c(fmt(coef(m_sal1)["educ"]), fmt(reset1$F), fmt(reset1$p)),
-                    Con = c(fmt(coef(m_sal2)["educ"]), fmt(reset2$F), fmt(reset2$p)))
 knitr::kable(tabla, format = "html", row.names = FALSE,
              col.names = c("", "Sin proxy", "Con proxy"),
-             table.attr = 'class="clean-table"', align = c("l", "r", "r"))
+             table.attr = 'class="clean-table"',
+             align = c("l", "r", "r"))
 ```
 
-Nota que, al incorporar la proxy, cambia el coeficiente estimado de escolaridad. Sin embargo, al 5% no rechazamos la hipótesis nula de RESET en ninguno de los modelos.
+Al 5%, no rechazamos $H_0$ en ninguna de las dos especificaciones.
 
-> ¿Nos permite RESET determinar si debemos incorporar la habilidad en nuestra ecuación salarial?
+> ¿Nos permite RESET determinar si debemos incorporar la habilidad
+> en nuestra ecuación salarial?
+
 
 ## Para terminar...
 
@@ -758,56 +749,47 @@ Nota que, al incorporar la proxy, cambia el coeficiente estimado de escolaridad.
 
 En nuestra primera clase de Econometría observamos la siguiente relación:
 
-<div style="display:flex; align-items:center; gap:24px;">
-
-<div style="flex:1;">
-
-> ¿Podemos concluir que aumentar el ingreso hará que las personas vivan más?
-
-Ahora contamos con herramientas para examinar esta pregunta:
-
-- ¿Cómo representarías esta relación?
-- ¿Qué otras variables considerarías?
-- ¿Qué evidencia necesitarías para sostener tu conclusión?
-
-</div>
-
-<div style="flex:1.2;">
-
-```{r cierre-esperanza-vida, fig.width=6, fig.height=4, out.width="100%"}
+```{r cierre-esperanza-vida, fig.width=8, fig.height=4, out.width="60%", fig.align="center", echo=FALSE}
 ggplot(vida, aes(x = rgdp, y = life_exp)) +
   geom_point(size = 3, color = "#F8766D", alpha = 0.7) +
   scale_x_continuous(labels = scales::dollar_format()) +
-  labs(x = "Ingreso per cápita (USD)", y = "Esperanza de vida (años)",
-       title = "Diagrama de dispersión") +
+  labs(x = "Ingreso per cápita (USD)",
+       y = "Esperanza de vida (años)") +
   theme_minimal(base_size = 14) +
   theme(legend.position = "none")
 ```
 
-_Fuente: CIA World Factbook_.
+> ¿Podemos concluir que aumentar el ingreso hará que las personas vivan más?
 
-</div>
-</div>
-
-¿Qué podemos decir ahora que no podíamos decir al comenzar el curso?
-
-<!-- Profesor: recuperar la naturaleza iterativa de la investigación. La
-     evaluación de la evidencia puede motivar reconsiderar la especificación,
-     los datos o la pregunta, no buscar resultados deseados. -->
-
+<!-- Profesor:
+     ¿Cómo representarías esta relación?
+     ¿Qué otras variables considerarías?
+     ¿Qué evidencia necesitarías para sostener tu conclusión?
+     ¿Qué podemos decir ahora que no podíamos decir al comenzar el curso?
+     Recuperar la naturaleza iterativa de la investigación. -->
+     
+     
 ### ¿Qué sigue?
 
-Durante este curso hemos aprendido a especificar modelos, estimarlos, estudiar las propiedades de sus estimadores y utilizar los resultados para construir evidencia.
+Hemos estudiado las propiedades de MCO bajo determinados supuestos. Pero, ¿qué sucede si...
 
-También hemos aprendido que las propiedades de MCO dependen de los supuestos del modelo.
+- la varianza del error no es constante?
+- los errores están relacionados entre sí?
+- los regresores son aleatorios o están relacionados con el error?
+- necesitamos modelos distintos al de regresión lineal?
 
-Pero:
-
-- ¿Qué sucede si la varianza del error no es constante?
-- ¿Qué sucede si los errores están relacionados entre sí?
-- ¿Qué sucede si los regresores son aleatorios? ¿Y si están relacionados con el término de error?
-- ¿Qué hacemos cuando el modelo de regresión lineal resulta insuficiente?
-
-Estas serán algunas de las preguntas que estudiaremos en Econometría II.
+Estas serán algunas de las preguntas de Econometría II.
 
 > Las herramientas ejecutan modelos; los econometristas construyen evidencia.
+
+
+```{r corte-temporal, echo=FALSE, results='asis'}
+# Ocultación temporal: cambiar material_completo a true en el YAML y recompilar
+# para reactivar TODO el contenido posterior y retirar la diapositiva de aviso.
+if (!isTRUE(params$material_completo)) {
+  cat("\n\n### Material en preparación\n\n",
+      "Las siguientes secciones de este capítulo aún están en revisión ",
+      "y se incorporarán próximamente.\n\n", sep = "")
+  knitr::knit_exit(append = "")
+}
+```
