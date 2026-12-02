@@ -598,7 +598,7 @@ ggplot(datos_res, aes(x, e)) +
   theme_minimal(base_size = 13)
 ```
 
-¿Qué información permanece en los residuos del primer modelo?
+¿Qué información permanece en los residuos del primer modelo que desaparece en el segundo?
 
 ### ¿Podemos aprovechar los valores ajustados?
 
@@ -710,9 +710,8 @@ Si no rechazamos $H_0$:
 
 - No encontramos evidencia suficiente de los problemas que RESET
   permite detectar.
-- No podemos descartar otros problemas de especificación.
-
-Por ejemplo, una variable omitida puede producir sesgo sin generar una relación no lineal.
+- No podemos descartar otros problemas de especificación. 
+- Por ejemplo, una variable omitida puede producir sesgo sin generar una relación no lineal.
 
 _No rechazar $H_0$ no equivale a validar nuestro modelo._
 
