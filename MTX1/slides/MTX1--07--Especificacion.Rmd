@@ -332,7 +332,6 @@ ECM(b_j)
 $$
 
 > ¿Puede un estimador sesgado ser preferible a uno insesgado?
-### ¿Qué estimador preferimos?
 
 
 ### El error cuadrático medio
