@@ -1,0 +1,263 @@
+---
+title: "Econometría I"
+subtitle: "Tarea 5: Especificación"
+author: "Alejandro Mosiño - Universidad de Guanajuato"
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+    number_sections: false
+geometry: margin=2.5cm
+fontsize: 11pt
+lang: es
+header-includes:
+  - \usepackage{amsmath,amssymb}
+  - \usepackage{enumitem}
+  - \setlist[enumerate]{itemsep=0.7em}
+
+knit: (function(inputFile, encoding) {
+  rmarkdown::render(inputFile, encoding = encoding, output_dir = "../docs")})
+---
+
+**Indicaciones.** Resuelve cuidadosamente los cuatro ejercicios antes de responder el cuestionario correspondiente en Campus Digital. El cuestionario evalúa las ideas, procedimientos y resultados desarrollados en esta tarea, aunque sus preguntas no necesariamente reproducen los mismos ejercicios o datos. Trabajar y comprender previamente los ejercicios es la mejor preparación para resolverlo.
+
+En cada ejercicio encontrarás una sección titulada **Conexión con lo aprendido**, que recupera resultados de tareas anteriores. Utilízala para reconocer cómo se relacionan las herramientas que has estudiado durante el semestre.
+
+Salvo indicación contraria, cuando se utilicen propiedades probabilísticas de MCO considera regresores deterministas, $E(\mathbf{u})=\mathbf{0}$ y $\operatorname{Var}(\mathbf{u})=\sigma^2\mathbf{I}_n$, con $\sigma^2>0$. Para las pruebas de hipótesis, considera además errores normalmente distribuidos. Las matrices de regresores utilizadas para estimar los modelos tienen rango columna completo y $n>k$. Los datos y resultados numéricos de esta tarea son hipotéticos.
+
+## Ejercicio 1
+
+Un investigador desea estudiar la relación entre el ingreso mensual de los hogares ($x$, en miles de pesos) y su consumo mensual de electricidad ($y$, en kWh). Considera cuatro posibles especificaciones, cuyos componentes sistemáticos ajustados se han elegido para facilitar la comparación:
+
+$$
+\begin{aligned}
+M_1:\quad \widehat{\ln y}&=\ln(200)+0.4\ln(x/4),\\
+M_2:\quad \widehat{\ln y}&=\ln(200)+0.1(x-4),\\
+M_3:\quad \widehat y&=200+80\ln(x/4),\\
+M_4:\quad \widehat y&=280-\frac{320}{x}.
+\end{aligned}
+$$
+
+El intervalo de ingresos de interés es $2\leq x\leq8$. Para los modelos con variable dependiente en logaritmos, denota por $g(x)=\exp(\widehat{\ln y})$ la función exponencial del componente sistemático. Para los otros dos modelos, utiliza $g(x)=\widehat y$. No supongas que, en los primeros dos modelos, $g(x)$ es necesariamente una estimación de $E(y\mid x)$.
+
+**a)** Escribe $g(x)$ para cada modelo y explica por qué las cuatro especificaciones pueden estimarse por MCO, aunque no representen rectas en el plano $(x,y)$. Obtén, en cada caso, el efecto marginal $g'(x)$ y la elasticidad $\varepsilon_{g,x}=g'(x)x/g(x)$.
+
+**b)** Evalúa $g(x)$, su efecto marginal y su elasticidad cuando $x=4$ y cuando $x=8$. Compara los resultados. ¿Basta conocer el nivel y la pendiente de una función en un punto para determinar cómo se comporta en el resto del intervalo?
+
+**c)** Calcula el cambio porcentual exacto de $g(x)$ cuando el ingreso aumenta de 4 a 5 en cada modelo. Compáralo con la aproximación local que obtendrías utilizando la elasticidad en $x=4$. Explica por qué las aproximaciones coinciden entre modelos en ese punto, aunque los cambios exactos no lo hagan.
+
+**d)** Determina qué modelos imponen una función creciente con pendiente decreciente en el intervalo de ingresos considerado. ¿Cuál impone una asíntota horizontal finita cuando $x\to\infty$? Si la teoría económica sugiere que existe un límite en el consumo de electricidad de los hogares, ¿cuál de estas especificaciones es compatible con esa hipótesis? ¿Basta este argumento para elegir el modelo? Explica también por qué no sería válido ordenar los cuatro modelos únicamente por su $R^2$, incluso si se estimaran con las mismas observaciones.
+
+**Conexión con lo aprendido.** En la Tarea 1 estudiaste la pendiente de la regresión lineal simple. Explica qué diferencia existe entre estimar un modelo lineal en los parámetros e imponer que el efecto marginal sea constante.
+
+**¿Qué has aprendido?** La forma funcional determina cómo cambia la relación económica con el nivel de los regresores. Dos funciones pueden coincidir en un punto, incluso en su pendiente, y representar comportamientos diferentes en el resto del intervalo.
+
+\newpage
+
+## Ejercicio 2
+
+Un investigador estudia la productividad laboral ($y_i$) de empresas manufactureras, medida en miles de pesos de valor agregado por trabajador. Define $D_i=1$ si la empresa utiliza una tecnología avanzada y $D_i=0$ en caso contrario; $G_i=1$ si exporta y $G_i=0$ si no exporta. Se dispone de la siguiente información:
+
+| $D$ | $G$ | Número de empresas | Productividad promedio |
+|----:|----:|-------------------:|-----------------------:|
+| 0 | 0 | 16 | 34 |
+| 1 | 0 | 16 | 37 |
+| 0 | 1 | 16 | 37 |
+| 1 | 1 | 16 | 42 |
+
+**a)** Considera la regresión $y_i=\beta_1+\delta D_i+u_i$. A partir de las ecuaciones normales de MCO, demuestra que el intercepto estimado es la media del grupo con $D=0$ y que la pendiente estimada es la diferencia entre las medias de los dos grupos. Utiliza los datos de la tabla para obtener ambos coeficientes.
+
+**b)** Define tres indicadores para representar los grupos $(D,G)=(1,0)$, $(0,1)$ y $(1,1)$, utilizando como referencia al grupo $(0,0)$. Escribe el modelo con constante y los tres indicadores y calcula sus coeficientes. Demuestra que es equivalente a
+
+$$
+y_i=\beta_1+\delta D_i+\gamma G_i+\theta D_iG_i+u_i.
+$$
+
+Obtén los coeficientes de esta segunda parametrización. Interpreta $\theta$ como una diferencia entre diferencias y explica por qué no podemos incorporar simultáneamente la constante y cuatro indicadores de grupo.
+
+Ahora se incorpora el tamaño de la empresa, $x_i$, medido en decenas de trabajadores. En cada uno de los cuatro grupos, el tamaño promedio es $\bar x=7$ y el intervalo observado es $2\leq x\leq12$. El modelo estimado con las mismas 64 empresas es
+
+$$
+\widehat y_i=20+2x_i-4D_i+3G_i+2D_iG_i+D_ix_i.
+$$
+
+Denota los parámetros poblacionales asociados a $D_i$, $D_iG_i$ y $D_ix_i$ por $\delta$, $\theta$ y $\lambda$, respectivamente.
+
+**c)** Obtén las cuatro funciones de regresión ajustadas y sus pendientes respecto de $x$. Calcula la diferencia de productividad estimada entre empresas con y sin tecnología avanzada, para cada valor de $G$, como función de $x$. ¿En qué punto se igualan las funciones de ambos tipos de tecnología para cada valor de $G$? ¿Se encuentran esos puntos dentro del intervalo observado?
+
+**d)** Reescribe el modelo utilizando $x_i^*=x_i-10$. ¿Qué representan ahora los coeficientes de la constante y de $D_i$? Después, usando esta nueva parametrización, cambia el grupo de referencia tecnológica mediante $D_i^*=1-D_i$. Muestra algebraicamente que los valores ajustados permanecen iguales en ambas transformaciones. ¿Qué sucede con los residuos y la $R^2$?
+
+**e)** Nos interesa determinar si existe una diferencia poblacional de productividad entre empresas con y sin tecnología avanzada, cuando ninguna exporta y ambas tienen 100 trabajadores ($G=0$, $x=10$). Se conoce la siguiente submatriz de varianzas y covarianzas estimadas:
+
+$$
+\widehat{\operatorname{Var}}
+\begin{pmatrix}b_\delta\\b_\lambda\end{pmatrix}
+=\begin{pmatrix}
+9 & -1.12\\
+-1.12 & 0.16
+\end{pmatrix}.
+$$
+
+Formula la hipótesis nula y la alternativa bilateral correspondientes. Calcula la diferencia estimada, su error estándar y el estadístico $t$. Utiliza el valor crítico $t_{0.025,58}=2.002$. Compara la decisión con la que obtendrías al contrastar únicamente $H_0:\delta=0$. ¿Son contradictorias ambas decisiones? ¿Qué diferencia económica está evaluando cada contraste? Formula también, sin calcular el estadístico, la hipótesis conjunta de que las funciones de regresión son iguales para ambas tecnologías, cualquiera que sea $x$ y $G$. ¿Permite la evidencia interpretar las diferencias estimadas como efectos causales de adoptar una tecnología? Explica.
+
+**Conexión con lo aprendido.** En las Tareas 1 y 4 estudiaste cambios de parametrización y dependencias lineales entre regresores. En la Tarea 3 aprendiste a contrastar combinaciones lineales de coeficientes. Explica por qué cambiar el punto de referencia puede hacer que una pregunta económica se convierta en un contraste sobre un único coeficiente sin modificar la relación estimada.
+
+**¿Qué has aprendido?** Cuando existen interacciones, una diferencia entre grupos puede depender de otras características. La significancia de un coeficiente individual no responde necesariamente a la pregunta económica que nos interesa.
+
+\newpage
+
+## Ejercicio 3
+
+Una investigadora desea estudiar la relación entre el gasto en capacitación y la productividad de las empresas. Considera el modelo verdadero
+
+$$
+\mathbf{y}=\mathbf{x}_A\boldsymbol\beta_A+
+\mathbf{x}_B\boldsymbol\beta_B+\mathbf{u},
+$$
+
+donde $\mathbf{x}_A$ contiene la constante y los regresores que la investigadora puede utilizar y $\mathbf{x}_B$ contiene otros regresores relevantes. La matriz completa $[\mathbf{x}_A\;\mathbf{x}_B]$ tiene rango columna completo. Sin embargo, la investigadora estima un modelo reducido utilizando únicamente $\mathbf{x}_A$.
+
+**a)** A partir de la expresión de MCO para $\widetilde{\mathbf b}_A$, sustituye el modelo verdadero y obtén el sesgo de este estimador como estimador de $\boldsymbol\beta_A$. ¿Qué condición debe satisfacer $\mathbf{x}_A^\top\mathbf{x}_B\boldsymbol\beta_B$ para que desaparezca el sesgo? ¿Cambia la matriz de varianzas y covarianzas del término de error al omitir $\mathbf{x}_B$, bajo los supuestos de este ejercicio?
+
+**b)** Define
+
+$$
+\mathbf{P}_A=\mathbf{x}_A(\mathbf{x}_A^\top\mathbf{x}_A)^{-1}\mathbf{x}_A^\top,
+\qquad \mathbf{M}_A=\mathbf{I}_n-\mathbf{P}_A.
+$$
+
+Utiliza $\widetilde{\mathbf e}=\mathbf M_A\mathbf y$, las propiedades de $\mathbf M_A$ y $E(\mathbf u)=\mathbf 0$ para demostrar que
+
+$$
+E(\widetilde s^2)=\sigma^2+
+\frac{\boldsymbol\beta_B^\top\mathbf{x}_B^\top\mathbf M_A
+\mathbf{x}_B\boldsymbol\beta_B}{n-k_A},
+\qquad
+\widetilde s^2=\frac{\widetilde{\mathbf e}^\top\widetilde{\mathbf e}}{n-k_A}.
+$$
+
+Determina el signo del sesgo de $\widetilde s^2$ y las condiciones para que sea cero, considerando el supuesto de rango completo de la matriz original. Explica qué diferencia existe entre este resultado y el del inciso anterior.
+
+**c)** Para ilustrar ambos resultados, supón que $n=40$, $\sigma^2=4$, $\mathbf{x}_A$ contiene una constante y el gasto en capacitación centrado, mientras que $\mathbf{x}_B$ contiene dos características centradas de la gestión de la empresa. Se conocen:
+
+$$
+\mathbf{x}_A^\top\mathbf{x}_A=\begin{pmatrix}40&0\\0&100\end{pmatrix},
+\qquad
+\mathbf{x}_A^\top\mathbf{x}_B=\begin{pmatrix}0&0\\30&0\end{pmatrix},
+$$
+
+$$
+\mathbf{x}_B^\top\mathbf{x}_B=\begin{pmatrix}90&12\\12&64\end{pmatrix},
+\qquad \boldsymbol\beta_B=\begin{pmatrix}2\\-1\end{pmatrix}.
+$$
+
+Calcula el vector de sesgos, $\mathbf{x}_B^\top\mathbf M_A\mathbf{x}_B$ y $E(\widetilde s^2)$. Ahora considera otra situación, con los mismos productos cruzados, pero con $\boldsymbol\beta_B=(0,1)^\top$. Repite los cálculos de los sesgos de los coeficientes y de la varianza residual. En ambas situaciones, calcula también la varianza del estimador de la pendiente de capacitación a partir de
+
+$$
+\operatorname{Var}(\widetilde{\mathbf b}_A)=\sigma^2(\mathbf{x}_A^\top\mathbf{x}_A)^{-1}
+$$
+
+y la esperanza de su varianza estimada a partir de
+
+$$
+\widehat{\operatorname{Var}}(\widetilde{\mathbf b}_A)=\widetilde s^2(\mathbf{x}_A^\top\mathbf{x}_A)^{-1}.
+$$
+
+Compara ambos resultados. ¿Puede la omisión dejar insesgada la pendiente de capacitación y, al mismo tiempo, sesgar la estimación de su varianza mediante $\widetilde s^2$? ¿Por qué?
+
+**d)** Considera ahora un modelo distinto, en el que $h_i$ representa la calidad de gestión de una empresa, una característica que la investigadora no observa directamente:
+
+$$
+y_i=\beta_1+\beta_2x_i+\beta_h h_i+u_i.
+$$
+
+Se dispone de un indicador observable $z_i$ y se supone que $h_i=\mu+\lambda z_i+w_i$. Como trabajamos con regresores deterministas, considera también $w_i$ como una cantidad fija. Sustituye esta expresión en el modelo y obtén los nuevos parámetros y el nuevo término de error. Si $\mathbf{x}_P$ contiene la constante, $x$ y $z$, deriva el sesgo del vector de estimadores MCO respecto de los parámetros del modelo con proxy. ¿Qué condición sobre $\mathbf{x}_P^\top\mathbf w$ garantiza la insesgadez?
+
+**e)** En una situación hipotética con $\beta_h=2$, se sabe que $\mathbf{x}_P^\top\mathbf{x}_P=\operatorname{diag}(40,100,80)$ y que $\mathbf{x}_P^\top\mathbf w=(0,12,0)^\top$. Calcula el sesgo de la pendiente de capacitación. Aunque la proxy sea ortogonal a la parte de la gestión que no explica, ¿basta esta propiedad para resolver el problema de omisión? Explica si podrías comprobar directamente la condición del inciso anterior en una aplicación real. Finalmente, distingue este problema del que resultaría de añadir al modelo correctamente especificado un regresor irrelevante bajo los supuestos clásicos: ¿qué ocurre con el sesgo y qué puede ocurrir con la precisión de MCO?
+
+**Conexión con lo aprendido.** En el Ejercicio 2 de la Tarea 2 estudiaste las matrices de proyección y residual. En el Ejercicio 3 de la Tarea 4 estudiaste el sesgo por omisión en el caso de dos regresores. Explica cómo los resultados de este ejercicio generalizan aquel caso y por qué las componentes $\mathbf P_A\mathbf{x}_B\boldsymbol\beta_B$ y $\mathbf M_A\mathbf{x}_B\boldsymbol\beta_B$ desempeñan funciones diferentes.
+
+**¿Qué has aprendido?** Omitir una variable puede modificar la esperanza de nuestros estimadores y sesgar la estimación de su precisión. Una proxy es útil en la medida en que permite representar la información necesaria para la pregunta económica, no solamente porque esté relacionada con la característica no observable.
+
+\newpage
+
+## Ejercicio 4
+
+Un investigador estudia la relación entre el rendimiento de un cultivo ($y_i$, toneladas por hectárea), la cantidad de fertilizante utilizada ($x_i$, decenas de kg por hectárea) y la disponibilidad de agua ($z_i$, unidades de riego). Le interesa saber si el rendimiento marginal del fertilizante disminuye con su utilización y si depende de la disponibilidad de agua.
+
+Considera tres modelos estimados con las mismas $n=80$ observaciones, con $1\leq x\leq10$ y $1\leq z\leq8$:
+
+$$
+\begin{aligned}
+M_1:\quad y_i&=\beta_1+\beta_2x_i+\beta_3z_i+u_i,\\
+M_2:\quad y_i&=\beta_1+\beta_2x_i+\beta_3z_i+\beta_4x_i^2+u_i,\\
+M_3:\quad y_i&=\beta_1+\beta_2x_i+\beta_3z_i+\beta_4x_i^2+\beta_5x_iz_i+u_i.
+\end{aligned}
+$$
+
+Los resultados de las estimaciones son los siguientes (el símbolo --- indica que el regresor no se incluye):
+
+| Indicador | $M_1$ | $M_2$ | $M_3$ |
+|:----------|------:|------:|------:|
+| Constante | 11.299954 | 9.159082 | 10.000000 |
+| $x$ | 0.832458 | 1.902894 | 1.750000 |
+| $z$ | 0.436871 | 0.436871 | 0.250000 |
+| $x^2$ | --- | -0.097312 | -0.097312 |
+| $xz$ | --- | --- | 0.033976 |
+| $RSS$ | 140 | 100 | 96 |
+| $\ln(\widehat L)$ | -135.899714 | -122.440825 | -120.807945 |
+
+Para los tres modelos, $TSS=677.530593$.
+
+**a)** Obtén los efectos marginales del fertilizante y del agua, la segunda derivada respecto al fertilizante y la derivada cruzada en el modelo $M_3$. Calcula el punto en que la pendiente del fertilizante se vuelve cero para $z=1$ y para $z=8$. Clasifica esos puntos y determina si se encuentran dentro del intervalo observado. Interpreta económicamente la derivada cruzada. ¿Basta que $b_2>0$ para afirmar que el rendimiento estimado aumenta siempre con la cantidad de fertilizante?
+
+**b)** Formula las hipótesis para contrastar $M_1$ frente a $M_3$ y $M_2$ frente a $M_3$. Calcula los estadísticos $F$ mediante $RSS$ y toma una decisión al $5\%$. Utiliza $F_{0.05,(2,75)}=3.119$ y $F_{0.05,(1,75)}=3.968$. Explica qué pregunta económica responde cada contraste y por qué las decisiones pueden ser diferentes.
+
+**c)** Calcula $R^2$, $\bar R^2$, AIC y BIC para los tres modelos. Para AIC y BIC recuerda que $k$ incluye la constante y que se cuenta también el parámetro $\sigma^2$. ¿Qué modelo favorece cada criterio? ¿Por qué pueden favorecer modelos diferentes aun cuando todos se estimaron con la misma información?
+
+A continuación se muestran los residuos promedio por nivel de fertilizante de los modelos $M_1$ y $M_2$. En cada nivel de $x$ hay ocho observaciones.
+
+```{r residuos-hw5, echo=FALSE, fig.width=7, fig.height=2.8, fig.align='center'}
+# Datos sintéticos autocontenidos. Los resultados de la tabla provienen de esta muestra.
+x <- rep(1:10, each = 8)
+z <- rep(1:8, times = 10)
+y <- c(
+  10.70054370, 12.30770224, 10.21622341, 14.40375282, 12.02326101, 13.46230190, 14.63134779, 14.29204560,
+  12.88765155, 15.48606133, 14.29430648, 14.12872184, 14.01441241, 13.66494528, 16.76331886, 14.86616372,
+  14.97672079, 13.57292621, 15.38239264, 18.12754198, 14.83667731, 16.85189255, 16.15811199, 18.57942793,
+  18.18053089, 18.26720077, 15.05343442, 17.97132307, 15.36447098, 16.36725856, 18.66526175, 19.12995728,
+  16.66580688, 17.39718728, 18.27631952, 16.79777164, 19.28782605, 17.98189888, 19.72363831, 21.16669958,
+  18.36482612, 17.69547267, 17.72940339, 19.52150858, 20.65996014, 19.46920174, 20.83975101, 19.72948666,
+  18.56062103, 19.57019389, 17.81018321, 20.88183414, 18.39369834, 19.64906687, 18.43697677, 21.09804395,
+  17.62602120, 19.87794681, 19.78894397, 18.71545620, 20.36154037, 20.12177758, 20.37341168, 22.82101245,
+  16.46477291, 19.01175782, 18.32514196, 21.11172521, 19.53617552, 20.40839675, 21.40750854, 22.61919885,
+  18.71537121, 18.46012741, 20.70961887, 20.26744313, 20.62148488, 22.16193220, 22.85113884, 23.85816565
+)
+m1 <- lm(y ~ x + z)
+m2 <- lm(y ~ x + z + I(x^2))
+e1 <- as.numeric(tapply(resid(m1), x, mean))
+e2 <- as.numeric(tapply(resid(m2), x, mean))
+lim <- range(c(e1, e2, 0))
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1), mgp = c(2.3, 0.7, 0))
+plot(1:10, e1, type = "b", pch = 19, ylim = lim, xlab = "Fertilizante (x)", ylab = "Residuo promedio", main = "Modelo 1")
+abline(h = 0, lty = 2, col = "gray50")
+plot(1:10, e2, type = "b", pch = 19, ylim = lim, xlab = "Fertilizante (x)", ylab = "Residuo promedio", main = "Modelo 2")
+abline(h = 0, lty = 2, col = "gray50")
+par(op)
+```
+
+El investigador también realiza una prueba RESET para cada modelo, añadiendo a sus respectivos regresores $\widehat y_i^2$ y $\widehat y_i^3$. En cada caso, los dos regresores adicionales incrementan el rango en dos.
+
+| Modelo original | $RSS$ de la regresión auxiliar | Valor crítico al 5% |
+|:----------------|-------------------------------:|-------------------:|
+| $M_1$ | 123.486291 | 3.119 |
+| $M_2$ | 94.662127 | 3.120 |
+| $M_3$ | 91.560181 | 3.122 |
+
+**d)** Interpreta los gráficos. ¿Qué patrón parece no recoger $M_1$? Expande el cuadrado de los valores ajustados de $M_1$ utilizando su expresión algebraica. Identifica los términos que ya pertenecen al modelo y los que pueden aportar información adicional. Explica por qué no podríamos añadir $\widehat y_i$ directamente como regresor. Formula las hipótesis de RESET, calcula el estadístico $F$ para cada modelo con los grados de libertad correspondientes y toma una decisión al $5\%$.
+
+**e)** Un compañero afirma que el investigador debe seleccionar $M_3$ porque tiene la mayor $R^2$ y porque RESET no rechaza su especificación. Evalúa su argumento utilizando los resultados de los incisos anteriores. Si tuvieras que recomendar una de las tres especificaciones, ¿cuál elegirías y con qué argumentos? Explica qué importancia otorgas a los distintos resultados y si tu decisión dependería de la pregunta económica que deseas responder. ¿Qué evidencia adicional buscarías si la pregunta principal fuera si el efecto marginal del fertilizante depende del agua? Distingue entre lo que permiten sostener los resultados estadísticos y lo que necesitarías para establecer una relación causal.
+
+**Conexión con lo aprendido.** En las Tareas 2 y 3 estudiaste la ortogonalidad de los residuos y la comparación de modelos mediante restricciones. Explica por qué la ortogonalidad de los residuos respecto de los regresores originales no garantiza que sean ortogonales a otras funciones de estos regresores.
+
+**¿Qué has aprendido?** Estimar un modelo, evaluar sus restricciones y examinar su especificación son tareas distintas. El ajuste, la inferencia y los diagnósticos ayudan a evaluar una especificación, pero no garantizan que represente adecuadamente la relación económica que deseamos estudiar.
