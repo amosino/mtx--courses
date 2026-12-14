@@ -497,10 +497,10 @@ $$
 \frac{d^2m(x_2)}{dx_2^2}=2\beta_3.
 $$
 
-Entonces, el efecto marginal es una:
+Entonces, la función $m(x_2)$ es:
 
-- función cóncava si $\beta_3<0$.
-- función convexa si $\beta_3>0$.
+- cóncava si $\beta_3<0$.
+- convexa si $\beta_3>0$.
 
 El efecto marginal es cero cuando:
 
@@ -508,7 +508,7 @@ $$
 x_2^*=-\frac{\beta_2}{2\beta_3},\qquad \beta_3\neq0.
 $$
 
-Este es el punto de inflexión. Nota que *un punto de inflexión fuera del intervalo observado no significa que hayamos encontrado un máximo o mínimo en la muestra.*
+Este es el punto estacionario (vértice): un máximo si $\beta_3<0$ y un mínimo si $\beta_3>0$. No es un punto de inflexión, pues la segunda derivada no cambia de signo. Si el vértice queda fuera del intervalo observado, no es un extremo interior de ese intervalo; en un intervalo cerrado deben considerarse también sus extremos.
 
 
 ### Ejemplo: crecimiento del PIB

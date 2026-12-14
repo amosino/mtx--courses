@@ -343,7 +343,7 @@ Considera el estimador de $\beta_2$ de MCO para el modelo:
 $$
 y_i=\beta_1+\beta_2x_{2i}+\beta_3x_{3i}+u_i,
 $$
-El modelo reducido es aquel que se estima sin considerar a la variable $x_{2i}$. En este caso:
+El modelo reducido es aquel que se estima sin considerar a la variable $x_{3i}$. En este caso:
 
 ```{r tabla-ecm}
 tabla <- data.frame(Propiedad = c("Sesgo", "Varianza"),
