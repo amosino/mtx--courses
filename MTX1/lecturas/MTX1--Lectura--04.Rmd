@@ -1,0 +1,147 @@
+---
+title: "Lectura 04"
+subtitle: "Revisiones salariales en México a distintas escalas"
+lang: es
+
+output:
+  html_document:
+    css: ../src/lecturas.css
+    self_contained: true
+    toc: false
+    mathjax: null
+
+knit: (function(inputFile, encoding) {
+  rmarkdown::render(inputFile, encoding = encoding, output_dir = "../docs")})
+
+---
+
+# Revisiones salariales en México a distintas escalas
+
+A lo largo del curso hemos aprendido a representar relaciones económicas, construir comparaciones e interpretar los resultados de una regresión considerando su incertidumbre.
+
+Pero antes de defender una conclusión económica debemos decidir qué evidencia es pertinente para nuestra pregunta y justificar las decisiones que nos permiten construirla.
+
+En esta última lectura trabajaremos con un análisis de Banco de México sobre las revisiones salariales. Utilizaremos dos gráficas de un mismo documento para construir una conclusión y examinar cómo podríamos representar el fenómeno de otra manera.
+
+La pregunta que guiará el trabajo es:
+
+> **¿Qué podemos afirmar sobre las diferencias entre sectores en las revisiones salariales y qué aporta la asociación con la sindicalización a nuestra comprensión de esas diferencias?**
+
+Nos interesa tanto lo que podemos concluir como las decisiones econométricas mediante las cuales llegamos a esa conclusión.
+
+---
+
+## Material
+
+Esta lectura se basa en el siguiente recuadro de Banco de México:
+
+**Banco de México — *Heterogeneidad regional y sectorial en las revisiones salariales***  
+Reporte sobre las Economías Regionales, julio-septiembre de 2025, recuadro 3 (11 de diciembre de 2025).  
+[Consultar el documento original (PDF)](https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-las-economias-regionales/recuadros/%7BD7E37F62-DD0E-06CF-1EC6-55CF9175DEF2%7D.pdf)
+
+Trabajaremos con las revisiones del salario base de cotización entre enero de 2024 y enero de 2025 en los registros del IMSS analizados por Banco de México.
+
+No necesitas leer el documento completo. En cada sección se indica qué parte debes consultar. Las páginas corresponden a la numeración del PDF del recuadro. Justifica tus afirmaciones mediante referencias a las gráficas, sus notas o pasajes específicos del texto. Si necesitas una versión accesible de alguna gráfica, solicítala al profesor.
+
+---
+
+# 1. Antes de comenzar
+
+Antes de consultar el material, piensa en la pregunta inicial.
+
+¿Qué comparación buscarías primero para responderla? ¿Qué te permitiría afirmar esa comparación y por qué la considerarías informativa?
+
+Escribe una nota breve. Puedes partir de una conjetura o explicar qué necesitarías decidir antes de formularla.
+
+Conserva esta respuesta. Volveremos a ella al final de la actividad. Esta nota inicial no será evaluada; nos servirá para reconocer cómo evoluciona tu razonamiento.
+
+---
+
+# 2. ¿Qué nos dice la distribución de las revisiones salariales?
+
+Lee la definición de revisión salarial al comienzo de la **sección 2**, junto con las notas 1 y 3 (página 1). Después consulta la **Gráfica 1**, su nota y el texto que la acompaña (página 2), prestando atención a las comparaciones entre actividades económicas.
+
+Formula una afirmación provisional sobre cómo se distribuyeron las revisiones salariales entre sectores.
+
+Elige un contraste de la gráfica que consideres informativo. Explica qué permite comprender del fenómeno y por qué lo elegiste entre los contrastes disponibles.
+
+Utiliza también la información sobre la construcción y cobertura de los datos. Relaciona un detalle concreto de esa información con tu afirmación y explica cómo afecta lo que puedes sostener.
+
+---
+
+# 3. ¿Qué aporta una segunda representación?
+
+Conserva tu afirmación provisional y lee la **sección 3, «Sindicalización y revisiones salariales»**, en la página 3. Consulta después la **Gráfica 2** y su nota (página 4).
+
+> **Si la Gráfica 2 fuera la única representación disponible, ¿qué pregunta económica podrías responder con ella?**
+
+Formula esa pregunta con tus propias palabras y explica cómo se relaciona con la afirmación que construiste en la sección anterior.
+
+Completa la siguiente tabla. Decide qué características de cada representación son relevantes para tu argumento y justifica tus decisiones con el material original.
+
+<div class="tabla-trabajo" role="region" aria-label="Comparación de las dos representaciones" tabindex="0">
+
+| Representación | ¿Qué se compara y a quién corresponde? | ¿Qué parte de mi argumento puede respaldar y por qué? |
+|---|---|---|
+| Gráfica 1 | | |
+| Gráfica 2 | | |
+
+Table: Comparación de las dos representaciones de las revisiones salariales.
+
+</div>
+
+Utiliza la tabla para decidir qué papel tendrán el coeficiente estimado, el R² y la información sobre significancia estadística que reporta la Gráfica 2. Explica qué aporta cada elemento a tu argumento y justifica el peso que le das.
+
+Al interpretar los resultados, considera qué representa cada punto de la gráfica y cómo se ponderó la regresión.
+
+---
+
+# 4. ¿Qué evidencia podemos defender?
+
+## 4.1. Una conclusión económica
+
+Redacta una nota breve que responda las dos partes de la pregunta inicial. Utiliza ambas gráficas y recupera el razonamiento que organizaste en la tabla anterior.
+
+Selecciona la evidencia que consideres más pertinente y explica cómo respalda tu conclusión. Justifica el papel que le asignas a cada gráfica e incorpora las condiciones que delimitan el alcance de tus afirmaciones.
+
+## 4.2. Una decisión econométrica
+
+Elige una afirmación de tu nota e identifica una decisión de representación tomada en el recuadro que sea relevante para sostenerla.
+
+Propón una alternativa suficientemente concreta: precisa qué magnitud compararías, a qué población o unidades se referiría la comparación y qué referencia utilizarías, cuando corresponda.
+
+Utiliza un concepto pertinente de Econometría I para justificar tu decisión. Explica cómo cambiaría la comparación y qué ganarías o perderías, desde el punto de vista económico, al adoptar esa alternativa.
+
+Distingue lo que puedes justificar mediante los resultados publicados de aquello que todavía necesitarías comprobar. Identifica una incertidumbre relevante y explica qué información adicional necesitarías para examinarla.
+
+No necesitas estimar un nuevo modelo. Lo importante es justificar econométricamente la decisión que propones. No presentes resultados hipotéticos como si fueran resultados de Banco de México.
+
+## 4.3. Volvamos al principio
+
+Recupera la nota que escribiste antes de consultar el material. Explica brevemente qué conservarías o cambiarías de tu comparación inicial y qué elemento concreto del recuadro justifica esa decisión.
+
+A partir de tu respuesta, formula con tus propias palabras un criterio que utilizarías para seleccionar evidencia en otra investigación económica.
+
+Considera ahora una situación diferente:
+
+> Un municipio quiere saber si el transporte representa una carga económica mayor para los hogares de menores ingresos. Solo dispone del gasto mensual promedio en transporte por colonia.
+
+Aplica o adapta el criterio que acabas de formular. Explica brevemente qué compararías para responder esa pregunta y qué podrías sostener con la información disponible. Justifica tu decisión.
+
+---
+
+# Entrega
+
+Entrega **un solo archivo en formato PDF** que contenga todas las actividades solicitadas.
+
+La dedicación estimada es de aproximadamente dos horas, incluida la consulta del material.
+
+No existe una extensión mínima o máxima. La extensión adecuada es aquella que te permita desarrollar y justificar con claridad tu razonamiento.
+
+La actividad será evaluada utilizando la rúbrica disponible en Campus Digital.
+
+Puedes utilizar herramientas de inteligencia artificial como apoyo durante la actividad. Si lo haces, eres responsable de evaluar críticamente sus respuestas y de poder justificar los argumentos que presentes.
+
+La IA no sustituye la lectura de los materiales originales.
+
+Si una herramienta de IA modificó de manera importante alguna de tus respuestas, conserva un ejemplo de una sugerencia que hayas **aceptado, rechazado o reformulado** y explica brevemente por qué tomaste esa decisión.
